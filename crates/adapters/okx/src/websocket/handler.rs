@@ -4445,7 +4445,7 @@ mod tests {
 
         #[rstest]
         fn test_unknown_instrument_status_is_not_mapped_to_live() {
-            assert!(serde_json::from_str::<OKXInstrumentStatus>("\"unknown_status\"").is_err());
+            assert!(serde_json::from_str::<crate::common::enums::OKXInstrumentStatus>("\"unknown_status\"").is_err());
         }
 
         #[rstest]
