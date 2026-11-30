@@ -291,6 +291,7 @@ pub enum OKXInstrumentStatus {
     Test,
     PostOnly,
     Rebase,
+    Expired,
 }
 
 /// Represents an instrument contract type on OKX.

@@ -4444,6 +4444,11 @@ mod tests {
         }
 
         #[rstest]
+        fn test_unknown_instrument_status_is_not_mapped_to_live() {
+            assert!(serde_json::from_str::<crate::common::enums::OKXInstrumentStatus>("\"unknown_status\"").is_err());
+        }
+
+        #[rstest]
         fn test_pt_mixed_instrument_statuses() {
             let mut handler = create_handler_with_instruments(vec![]);
             let value: serde_json::Value =
@@ -4453,6 +4458,7 @@ mod tests {
                 ("post_only", MarketStatusAction::Quoting),
                 ("suspend", MarketStatusAction::Suspend),
                 ("rebase", MarketStatusAction::NotAvailableForTrading),
+                ("expired", MarketStatusAction::NotAvailableForTrading),
                 ("preopen", MarketStatusAction::PreOpen),
                 ("test", MarketStatusAction::NotAvailableForTrading),
             ];
